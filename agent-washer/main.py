@@ -29,25 +29,26 @@ userPhoneMap = {}  # Map of user ID to phone number
 logger = logging.getLogger("washmonitor")
 
 
-def initGlitchTip():
-    """Initialize Sentry using environment config and Python logging."""
-    dsn = os.environ.get("SENTRY_DSN")
-    if not dsn:
-        logger.warning("No Sentry DSN configured. Skipping Sentry initialization.")
-        return None
+# def initGlitchTip():
+#     """Initialize Sentry using environment config and Python logging."""
+#     dsn = os.environ.get("SENTRY_DSN")
+#     if not dsn:
+#         logger.warning("No Sentry DSN configured. Skipping Sentry initialization.")
+#         return None
 
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
-    )
-    sentry_sdk.init(
-        dsn=dsn,
-        traces_sample_rate=1.0,
-        auto_session_tracking=False,
-        send_default_pii=True,
-    )
-    logger.info("Sentry initialized.")
-    return logger
+#     logging.basicConfig(
+#         level=logging.INFO,
+#         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+#     )
+#     sentry_sdk.init(
+#         dsn=dsn,
+#         traces_sample_rate=1.0,
+#         auto_session_tracking=False,
+#         enable_logs=False,
+#         send_default_pii=True,
+#     )
+#     logger.info("Sentry initialized.")
+#     return logger
 
 
 def loadConfig(configPath: str):
@@ -149,7 +150,8 @@ def sendSmsMessage(message, destination):
 
 if __name__ == "__main__":
     load_dotenv()
-    logger = initGlitchTip() or logging.getLogger("washmonitor")
+    # logger = initGlitchTip() or logging.getLogger("washmonitor")
+    logger = logging.getLogger("washmonitor")
 
     apiURL = os.environ.get("API_URL")
 
