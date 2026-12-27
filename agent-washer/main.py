@@ -44,7 +44,6 @@ def initGlitchTip():
         dsn=dsn,
         traces_sample_rate=1.0,
         auto_session_tracking=False,
-        enable_logs=False,
         send_default_pii=True,
     )
     logger.info("Sentry initialized.")
